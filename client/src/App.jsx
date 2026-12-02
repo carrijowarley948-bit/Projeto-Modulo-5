@@ -7,6 +7,7 @@ function App() {
   const [cortes, setCortes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroApagar, setErroApagar] = useState("");
 
   useEffect(() => {
     fetch("http://localhost:3000/api/cortes")
@@ -30,6 +31,20 @@ function App() {
     setCortes((lista) => [...lista, novoCorte]);
   }
 
+  function apagarCorte(id) {
+    setErroApagar("");
+
+    fetch(`http://localhost:3000/api/cortes/${id}`, { method: "DELETE" })
+      .then(async (res) => {
+        if (!res.ok) {
+          const dados = await res.json();
+          throw new Error(`${res.status}: ${dados.error}`);
+        }
+        setCortes((lista) => lista.filter((corte) => corte.id !== id));
+      })
+      .catch((error) => setErroApagar(error.message));
+  }
+
   return (
     <div>
       <h1>Coleção de Cortes de Carne</h1>
@@ -42,13 +57,15 @@ function App() {
 
       {erro && <p>{erro}</p>}
 
+      {erroApagar && <p>Erro ao apagar: {erroApagar}</p>}
+
       {!loading && !erro && cortes.length === 0 && (
         <p>Não existem cortes registados.</p>
       )}
 
       <ul>
         {cortes.map((corte) => (
-          <Item key={corte.id} corte={corte} />
+          <Item key={corte.id} corte={corte} onDelete={apagarCorte} />
         ))}
       </ul>
     </div>
