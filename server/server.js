@@ -18,12 +18,10 @@ function saveCortes() {
   fs.writeFileSync(FILE, JSON.stringify(cortes, null, 2));
 }
 
-// GET - Mostrar todos os cortes
 app.get("/api/cortes", (req, res) => {
   res.json(cortes);
 });
 
-// POST - Adicionar um novo corte
 app.post("/api/cortes", (req, res) => {
   const { nome, animal, horas } = req.body;
 
@@ -54,7 +52,6 @@ app.post("/api/cortes", (req, res) => {
   res.status(201).json(corte);
 });
 
-// DELETE - Apagar um corte
 app.delete("/api/cortes/:id", (req, res) => {
   const id = Number(req.params.id);
 
@@ -72,7 +69,6 @@ app.delete("/api/cortes/:id", (req, res) => {
   res.status(204).send();
 });
 
-// Rota para páginas inexistentes
 app.use((req, res) => {
   res.status(404).json({
     error: "Rota não encontrada."

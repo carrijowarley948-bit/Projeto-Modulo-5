@@ -1,38 +1,38 @@
 [
   {
     "id": 1,
-  "nome": "Picanha",
-  "animal": "Boi",
-  "horas": 2
+    "nome": "Picanha",
+    "animal": "Boi",
+    "horas": 2
   },
   {
     "id": 2,
-  "nome": "asas de frango",
-  "animal": "galinha",
-  "horas": 1
+    "nome": "asas de frango",
+    "animal": "galinha",
+    "horas": 1
   },
   {
     "id": 3,
-  "nome": "costelas",
-  "animal": "Boi",
-  "horas": 5
+    "nome": "costelas",
+    "animal": "Boi",
+    "horas": 5
   },
   {
     "id": 4,
-  "nome": "file de peixe",
-  "animal": "peixe",
-  "horas": 2
+    "nome": "file de peixe",
+    "animal": "peixe",
+    "horas": 2
   },
   {
     "id": 5,
-  "nome": "filé mignon",
-  "animal": "porco",
-  "horas": 1
+    "nome": "filé mignon",
+    "animal": "porco",
+    "horas": 1
   },
   {
-    "id": 6,
-  "nome": "língua",
-  "animal": "Boi ou porco",
-  "horas": 2
+    "id": 7,
+    "nome": "Costela",
+    "animal": "Porco",
+    "horas": 3
   }
 ]
