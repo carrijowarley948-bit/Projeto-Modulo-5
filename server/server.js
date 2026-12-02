@@ -54,19 +54,16 @@ app.post("/api/cortes", (req, res) => {
 
 app.delete("/api/cortes/:id", (req, res) => {
   const id = Number(req.params.id);
-
   const index = cortes.findIndex((corte) => corte.id === id);
 
   if (index === -1) {
-    return res.status(404).json({
-      error: "Corte de carne não encontrado."
-    });
+    return res.status(404).json({ error: "Esse corte não existe." });
   }
 
   cortes.splice(index, 1);
   saveCortes();
 
-  res.status(204).send();
+  res.status(204).end();
 });
 
 app.use((req, res) => {
