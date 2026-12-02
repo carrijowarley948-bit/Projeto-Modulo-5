@@ -8,7 +8,7 @@
   {
     "id": 2,
     "nome": "asas de frango",
-    "animal": "galinha",
+    "animal": "Galinha",
     "horas": 1
   },
   {
@@ -20,13 +20,13 @@
   {
     "id": 4,
     "nome": "file de peixe",
-    "animal": "peixe",
+    "animal": "Peixe",
     "horas": 2
   },
   {
     "id": 5,
     "nome": "filé mignon",
-    "animal": "porco",
+    "animal": "Porco",
     "horas": 1
   }
 ]
