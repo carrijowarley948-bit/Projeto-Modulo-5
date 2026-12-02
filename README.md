@@ -66,7 +66,6 @@ Cada corte de carne possui os seguintes campos:
 | GET | `/api/cortes` | Devolve todos os cortes de carne. |
 | POST | `/api/cortes` | Adiciona um novo corte de carne. |
 | DELETE | `/api/cortes/:id` | Apaga um corte usando o ID. |
-| GET | `/api/cortes/aleatorio` | Devolve um corte de carne aleatório. |
 
 ### GET — Consultar cortes
 
@@ -86,13 +85,15 @@ Cada corte de carne possui os seguintes campos:
 
 - **Recebe:** ID do corte através do endereço da rota.
 - **Responde:** Sem conteúdo quando o corte é apagado.
-- **Status:** 204 (No Content), 404 (Not Found) se o corte não existir.
+- **Status:** 204 (No Content), 404 (Not Found) com `{ "error": "Esse corte não existe." }` se o corte não existir.
 
-### GET — Corte aleatório
+## Testes da Feature B (Afonso)
 
-- **Recebe:** Nenhum parâmetro obrigatório.
-- **Responde:** Um corte de carne escolhido aleatoriamente da coleção.
-- **Status:** 200 (OK).
+- DELETE de um corte existente → 204; depois de reiniciar o server o corte continua apagado.
+- App aberta em dois separadores: apagar o mesmo corte nos dois mostra «Erro ao apagar: 404: Esse corte não existe.» no segundo.
+- O corte só sai da lista depois de o server responder.
+- Filtro «Boi» → «A mostrar 2 de 5»; «Boi» + pesquisa «pic» → «A mostrar 1 de 5».
+- Acrescentar um corte com o formulário da Feature A atualiza o contador; as duas features usam o mesmo `useState` `cortes` no `App.jsx`.
 
 ## 4. Revisão do colega
 
@@ -107,7 +108,7 @@ Cada corte de carne possui os seguintes campos:
 | Dia | Trabalho realizado | Dificuldades e soluções |
 |---|---|---|
 | Dia 1 | Definição do tema, criação do repositório e estrutura inicial. | escolher o tema, usar a IA para acelerar o README.md e depois corrigir |
-| Dia 2 |  |  |
+| Dia 2 | (Afonso) Botão Apagar com `onDelete`, rota DELETE, filtro por animal, pesquisa por nome e contador; `.gitignore` e remoção do `node_modules` do repositório. | Os animais no `cortes.json` estavam em minúsculas e não coincidiam com as opções do select, o que estragava o filtro; foram normalizados. |
 | Dia 3 |  |  |
 | Dia 4 |  |  |
 | Dia 5 |  |  |
@@ -116,4 +117,4 @@ Cada corte de carne possui os seguintes campos:
 ### Utilização de Inteligência Artificial
 
 - **Aluno 1:** Usei IA para .
-- **Aluno 2:** Usei IA para .
+- **Aluno 2:** Usei IA para implementar a Feature B (rota DELETE, botão Apagar, filtro, pesquisa e contador) seguindo o contrato da API, e verifiquei o resultado com as provas da feature.
