@@ -28,11 +28,5 @@
     "nome": "filé mignon",
     "animal": "porco",
     "horas": 1
-  },
-  {
-    "id": 7,
-    "nome": "Costela",
-    "animal": "Porco",
-    "horas": 3
   }
 ]
